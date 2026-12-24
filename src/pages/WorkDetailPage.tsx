@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import imageSizes from 'virtual:image-sizes'
 import { CategoryList } from '../components/works/CategoryList'
 import { CreditList } from '../components/works/CreditList'
 import { MarkdownBody } from '../components/works/MarkdownBody'
@@ -14,6 +15,10 @@ export function WorkDetailPage() {
   const fromList = Boolean(
     (location.state as WorkLocationState | null)?.fromList,
   )
+
+  // 読み込み前から高さを確保し、本文が後からずれないようにする
+  const [heroWidth, heroHeight] =
+    (work?.thumbnail && imageSizes[work.thumbnail]) || []
 
   const goBackToList = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
@@ -55,7 +60,12 @@ export function WorkDetailPage() {
 
       {work.thumbnail && (
         <div className="work-detail-hero">
-          <img src={work.thumbnail} alt="" />
+          <img
+            src={work.thumbnail}
+            alt=""
+            width={heroWidth}
+            height={heroHeight}
+          />
         </div>
       )}
 
