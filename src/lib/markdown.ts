@@ -55,7 +55,7 @@ function parseCredits(raw: unknown): CreditRef[] {
 }
 
 export function parseMarkdownFile(raw: string): ParsedMarkdown {
-  const normalized = raw.replace(/^\uFEFF/, '')
+  const normalized = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n')
   if (!normalized.startsWith('---')) {
     return {
       data: { title: 'Untitled', date: '1970-01-01' },
