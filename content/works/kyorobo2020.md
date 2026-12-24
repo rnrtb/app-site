@@ -33,6 +33,6 @@ draft: false
 ---
 
 - 九州沖縄ロボコン交流会  
-  [共ロボHistory](https://sites.google.com/view/kyourobo/%E5%85%B1%E3%83%AD%E3%83%9Chistory)
+  [第２回共同ロボットコンテスト](https://sites.google.com/view/kyourobo/%E5%85%B1%E3%83%AD%E3%83%9Chistory/kyourobo-2nd)
 - HackMD  
   [共ロボ2020「宝縄輪ゲットうぇい」のうらがわ](https://hackmd.io/@mrtb/kyorobo2020-behind-the-scenes)

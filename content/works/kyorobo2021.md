@@ -43,6 +43,6 @@ draft: false
 ---
 
 - 九州沖縄ロボコン交流会  
-  [九州沖縄共同ロボットコンテスト 過去の大会](https://sites.google.com/view/kyourobo/%E7%AC%AC3%E5%9B%9E%E5%85%B1%E3%83%AD%E3%83%9C)
+  [第３回共同ロボットコンテスト](https://sites.google.com/view/kyourobo/%E5%85%B1%E3%83%AD%E3%83%9Chistory/kyourobo-3rd)
 - HackMD  
   [共ロボ2021「“Flipped-Bottle” Cafe」のうらがわ](https://hackmd.io/@mrtb/kyorobo2021-behind-the-scenes)
