@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import imageSizes from 'virtual:image-sizes'
 import { saveWorksListScroll } from '../../lib/homeScroll'
 import { formatWorkDate, type Work } from '../../lib/works'
 import { CategoryList } from './CategoryList'
@@ -10,6 +11,8 @@ interface Props {
 
 export function WorkCard({ work, index }: Props) {
   const navigate = useNavigate()
+  // 読み込み前から高さを確保し、並びが途中で動かないようにする
+  const [width, height] = (work.thumbnail && imageSizes[work.thumbnail]) || []
 
   return (
     <article
@@ -24,7 +27,13 @@ export function WorkCard({ work, index }: Props) {
       >
         <div className="work-card-media">
           {work.thumbnail ? (
-            <img src={work.thumbnail} alt="" loading="lazy" />
+            <img
+              src={work.thumbnail}
+              alt=""
+              loading="lazy"
+              width={width}
+              height={height}
+            />
           ) : (
             <div className="work-card-fallback" aria-hidden="true" />
           )}

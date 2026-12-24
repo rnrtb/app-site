@@ -15,6 +15,8 @@ export interface Frontmatter {
   categories?: string[]
   credits?: CreditRef[]
   thumbnail?: string
+  /** 代表作として Works の先頭に出すときの一言（実績など） */
+  highlight?: string
   /** 人物ページ用の画像（/images/people/...） */
   image?: string
   draft?: boolean
@@ -90,6 +92,7 @@ export function parseMarkdownFile(raw: string): ParsedMarkdown {
       categories,
       credits: parseCredits(parsed.credits),
       thumbnail: parsed.thumbnail != null ? String(parsed.thumbnail) : undefined,
+      highlight: parsed.highlight != null ? String(parsed.highlight) : undefined,
       image: parsed.image != null ? String(parsed.image) : undefined,
       draft: Boolean(parsed.draft),
     },

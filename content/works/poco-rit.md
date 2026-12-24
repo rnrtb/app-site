@@ -10,6 +10,7 @@ credits:
   - id: noa
     role: 設計／加工
 thumbnail: /images/works/poco-rit.png
+highlight: ソレコン大賞
 draft: false
 ---
 

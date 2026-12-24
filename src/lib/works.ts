@@ -87,6 +87,11 @@ export function getAllWorks(): Work[] {
   return works
 }
 
+/** highlight が付いた作品を新しい順に3件まで */
+export function getFeaturedWorks(): Work[] {
+  return works.filter((work) => work.highlight).slice(0, 3)
+}
+
 export function getAllCategories(): string[] {
   const set = new Set<string>()
   for (const work of works) {

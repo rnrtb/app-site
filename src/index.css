@@ -393,52 +393,6 @@ img {
   margin: 28px 0 0;
 }
 
-.hero,
-.works-hero {
-  min-height: calc(100dvh - var(--header-h) - 24px);
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 48px;
-  align-items: center;
-  padding: 36px 0 64px;
-  animation: rise 700ms ease both;
-}
-
-.hero-kicker {
-  margin: 0 0 14px;
-  color: var(--muted);
-  letter-spacing: 0.14em;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-}
-
-.hero-brand {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3.6rem, 9vw, 6.4rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.hero-brand-ja {
-  font-size: 0.34em;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  color: var(--muted);
-}
-
-.hero-lede {
-  margin: 24px 0 0;
-  max-width: 26rem;
-  font-size: 1.05rem;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
 .hero-actions {
   margin-top: 32px;
   display: flex;
@@ -446,78 +400,115 @@ img {
   gap: 10px;
 }
 
-.hero-visual {
-  position: relative;
-  min-height: 360px;
+.works-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 36px 0 24px;
+  animation: rise 560ms ease both;
+}
+
+.works-intro h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.works-intro h1 span {
+  margin-left: 0.7em;
+  font-size: 0.36em;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.works-intro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* 先頭の1件を大きく、残りを右に縦積み */
+.featured-works {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  place-items: center;
+  grid-template-columns: 1.7fr 1fr;
+  grid-auto-rows: 200px;
+  gap: 16px;
+  animation: rise 700ms ease both;
 }
 
-.hero-stack {
+.featured-works li:first-child {
+  grid-row: span 2;
+}
+
+.featured-work {
   position: relative;
-  width: min(100%, 380px);
-  aspect-ratio: 4 / 3;
-}
-
-.hero-stack-card {
-  position: absolute;
-  inset: 0;
+  display: block;
+  height: 100%;
   border-radius: 24px;
   overflow: hidden;
-  background: var(--surface-solid);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: var(--shadow);
-  transition: transform 320ms ease;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
 }
 
-.hero-stack-card img {
+.featured-work img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 420ms ease;
 }
 
-.hero-stack-card-0 {
-  transform: rotate(-6deg) translate(-8%, 4%);
-  z-index: 1;
+.featured-work:hover img {
+  transform: scale(1.03);
 }
 
-.hero-stack-card-1 {
-  transform: rotate(3deg) translate(6%, -2%);
-  z-index: 2;
+.featured-work:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.hero-stack-card-2 {
-  transform: rotate(-1deg) translate(0, 0);
-  z-index: 3;
-}
-
-.hero-visual:hover .hero-stack-card-0 {
-  transform: rotate(-8deg) translate(-12%, 6%);
-}
-
-.hero-visual:hover .hero-stack-card-1 {
-  transform: rotate(5deg) translate(10%, -4%);
-}
-
-.hero-count {
+.featured-work-copy {
   position: absolute;
-  right: 8%;
-  bottom: 8%;
-  margin: 0;
-  z-index: 4;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(28, 42, 37, 0.88);
-  color: #f4faf7;
-  font-size: 0.86rem;
-  letter-spacing: 0.04em;
-  backdrop-filter: blur(8px);
-  animation: float-in 900ms 120ms ease both;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 72px 20px 18px;
+  background: linear-gradient(transparent, rgba(16, 26, 22, 0.86) 62%);
 }
 
-.hero-count strong {
-  font-size: 1.05rem;
-  margin-right: 4px;
+.featured-work-highlight {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-hover);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.featured-work-title {
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.featured-works li:first-child .featured-work-title {
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+}
+
+.works-count {
+  margin-left: 0.5em;
+  font-size: 0.6em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 
 .btn {
@@ -572,7 +563,7 @@ img {
 }
 
 .works-section {
-  padding-top: 24px;
+  padding-top: 48px;
 }
 
 .section-head {
@@ -617,6 +608,12 @@ img {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 22px;
   align-items: start;
+}
+
+/* 1px 刻みの行に、WorkGrid.tsx が計算した位置でカードを置く（縦の余白も計算に含む） */
+.work-grid.is-masonry {
+  grid-auto-rows: 1px;
+  row-gap: 0;
 }
 
 .work-card {
@@ -1218,22 +1215,6 @@ img {
 }
 
 @media (max-width: 860px) {
-  .hero,
-  .works-hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    gap: 32px;
-    padding-top: 20px;
-  }
-
-  .hero-visual {
-    min-height: 280px;
-    order: -1;
-  }
-
-  .hero-stack {
-    width: min(100%, 320px);
-  }
 
   .site-hero {
     min-height: calc(100dvh - var(--header-h) - 12px);
@@ -1259,6 +1240,34 @@ img {
 }
 
 @media (max-width: 560px) {
+  .works-intro {
+    padding: 20px 0 18px;
+  }
+
+  .featured-works {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 270px;
+    grid-auto-rows: 180px;
+    gap: 10px;
+  }
+
+  .featured-works li:first-child {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .featured-work {
+    border-radius: 18px;
+  }
+
+  .featured-work-copy {
+    padding: 56px 12px 12px;
+  }
+
+  .featured-work-title {
+    font-size: 0.9rem;
+  }
+
   .site-header-inner,
   .app-main,
   .site-footer-inner {
@@ -1279,19 +1288,10 @@ img {
   .site-brand-sub {
     width: 100%;
   }
-
-  .hero-brand {
-    font-size: clamp(3.1rem, 16vw, 4.4rem);
-  }
-
-  .hero-count {
-    right: 4%;
-    bottom: 2%;
-  }
 }
 
-.works-page.is-instant .works-hero,
-.works-page.is-instant .hero-count,
+.works-page.is-instant .works-intro,
+.works-page.is-instant .featured-works,
 .works-page.is-instant .works-section,
 .works-page.is-instant .work-card {
   animation: none !important;
@@ -1307,16 +1307,15 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero,
-  .works-hero,
-  .hero-count,
+  .works-intro,
+  .featured-works,
   .work-card,
   .works-section,
   .page-block,
   .work-detail,
   .person-page,
   .work-card-media img,
-  .hero-stack-card,
+  .featured-work img,
   .site-hero,
   .site-hero-copy,
   .site-hero-media img,

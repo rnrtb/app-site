@@ -7,6 +7,7 @@ credits:
   - id: mrtb
     role: ４輪オムニホイール周りのフィードフォワード制御／チーム紹介VTR 企画・撮影・編集
 thumbnail: /images/works/robocon30th.png
+highlight: 高専ロボコン2017 全国優勝
 draft: false
 ---
 
