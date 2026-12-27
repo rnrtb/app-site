@@ -3,8 +3,6 @@
 みらい教育システム（代表 村田 飛翔 / むらつば）の公式サイトです。  
 記事は Markdown（frontmatter 付き）で管理し、GitHub へ push すると Vercel 経由で公開する想定です。
 
-旧ポートフォリオ: [むらつばのやったこと](https://mrtb.challenge-lab.com/)（WordPress）— Works へ移行中。
-
 ## 開発環境・起動
 
 ```bash
@@ -213,12 +211,6 @@ Vercel の Environment Variables（Production / Preview）に設定してくだ�
 - 環境変数が欠けている場合は、送信せず 500 を返します（Redis の一時障害とは別扱い）。
 - Redis に一時的に接続できない場合は、Turnstile 検証を通ったリクエストに限り回数制限だけをスキップします。
 - ローカルで API まで確認するときは `vercel dev` を使います（`npm run dev` では `/api` は動きません）。
-
-## 旧サイトからの移行方針
-
-- **今:** 公式サイトの枠 + Works の記事運用を固める
-- **後で:** `mrtb.challenge-lab.com` の記事を順次 Markdown 化して `content/works/` へ移す
-- **リダイレクト:** 旧ドメイン / 旧パーマリンクからの転送は後対応（Cloudflare または旧ホスト側で設定予定）
 
 ## 既存エコシステムとの関係
 
